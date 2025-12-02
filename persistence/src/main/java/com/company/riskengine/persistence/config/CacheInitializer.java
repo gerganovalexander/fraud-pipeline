@@ -46,8 +46,8 @@ public class CacheInitializer {
     log.info("Loaded {} blacklisted countries into cache", countryCodes.size());
 
     // Recent locations & countries
-    Instant distanceCutoff = getCutoffIstant(DISTANCE_WINDOW_MINUTES);
-    Instant countryCutoff = getCutoffIstant(COUNTRIES_WINDOW_MINUTES);
+    Instant distanceCutoff = getCutoffInstant(DISTANCE_WINDOW_MINUTES);
+    Instant countryCutoff = getCutoffInstant(COUNTRIES_WINDOW_MINUTES);
 
     IMap<UUID, List<TransactionCache>> locationsCache =
         hazelcastInstance.getMap(CACHE_RECENT_LOCATIONS);
@@ -81,10 +81,10 @@ public class CacheInitializer {
     });
     log.info("Loaded locations and countries cache");
 
-    log.info("Cache pre-population completed.");
+    log.info("Cache pre-population completed");
   }
 
-  private static Instant getCutoffIstant(int window) {
+  private static Instant getCutoffInstant(int window) {
     return Instant.now().minus(window, ChronoUnit.MINUTES);
   }
 }

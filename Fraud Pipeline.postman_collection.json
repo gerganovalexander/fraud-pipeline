@@ -1,0 +1,705 @@
+{
+	"info": {
+		"_postman_id": "e2499ac5-3480-4d41-a6b7-df82e574a418",
+		"name": "Fraud Pipeline",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25844535"
+	},
+	"item": [
+		{
+			"name": "1. Max Allowed Transaction per min Rule",
+			"item": [
+				{
+					"name": "Authenticate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"alice@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/authenticate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"authenticate"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/authenticate' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"carol@example.com\"\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Repetitive Transaction through Postoman Run Config or Send request 11 times",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"11111111-1111-1111-1111-111111111111\",\r\n  \"amount\": 350.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"DE\",\r\n  \"lat_coord\": 42.8566,\r\n  \"long_coord\": 100.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. High Distance Rule",
+			"item": [
+				{
+					"name": "Authenticate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"carol@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/authenticate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"authenticate"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/authenticate' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"carol@example.com\"\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "High distance scenario",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 350.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"DE\",\r\n  \"lat_coord\": 42.8566,\r\n  \"long_coord\": 100.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Blacklisted Country Rule",
+			"item": [
+				{
+					"name": "Authenticate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"dave@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/authenticate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"authenticate"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/authenticate' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"carol@example.com\"\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Blacklisted country scenario",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"44444444-4444-4444-4444-444444444444\",\r\n  \"amount\": 470.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"IR\",\r\n  \"lat_coord\": 27.8566,\r\n  \"long_coord\": 112.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Multiple Countries Rule",
+			"item": [
+				{
+					"name": "Authenticate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"bob@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/authenticate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"authenticate"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/authenticate' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"carol@example.com\"\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Multiple countries 2nd or 1st (Depending on the initial db window)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"22222222-2222-2222-2222-222222222222\",\r\n  \"amount\": 350.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"DE\",\r\n  \"lat_coord\": 42.8566,\r\n  \"long_coord\": 100.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Multiple countries 3rd or 2nd (Depending on the intial db window)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"22222222-2222-2222-2222-222222222222\",\r\n  \"amount\": 710.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"BG\",\r\n  \"lat_coord\": 37.8566,\r\n  \"long_coord\": 42.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Multiple countries 3rd Country (If necessary - depending on initial db window)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"22222222-2222-2222-2222-222222222222\",\r\n  \"amount\": 710.00,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"FR\",\r\n  \"lat_coord\": 37.8566,\r\n  \"long_coord\": 12.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Mutiple Rule Violations",
+			"item": [
+				{
+					"name": "Authenticate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"dave@example.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/authenticate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"authenticate"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/authenticate' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"carol@example.com\"\r\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "Multiple rule violations scenario",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"44444444-4444-4444-4444-444444444444\",\r\n  \"amount\": 1010.45,\r\n  \"timestamp\": \"{{$isoTimestamp}}\",\r\n  \"tran_id\": \"{{$randomUUID}}\",\r\n  \"country\": \"CA\",\r\n  \"lat_coord\": 60.8566,\r\n  \"long_coord\": -120.3522\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/transactions' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJmcmF1ZC1waXBlbGluZSIsImlhdCI6MTc2NDY4NDIwMSwiZXhwIjoxNzY0Njg3ODAxLCJlbWFpbCI6ImNhcm9sQGV4YW1wbGUuY29tIn0.y4gjeR_Pg2iQJJrNNLGQkp1b40upZ8Kee4QM8IH7FnU' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"amount\": 123.45,\r\n  \"timestamp\": \"2025-12-02T15:31:00+02:00\",\r\n  \"tran_id\": \"550e8400-e29b-41d4-a716-446655440001\",\r\n  \"country\": \"NG\",\r\n  \"lat_coord\": 1.8566,\r\n  \"long_coord\": 120.3522\r\n}'"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
