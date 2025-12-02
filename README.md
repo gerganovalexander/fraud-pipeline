@@ -36,19 +36,19 @@ This will start two containers:
   - **Recent Transactions by User** – for distance checks if Hazelcast cache is empty; uses DB indexes on `userId` and `transactionTimestamp`.  
   - **Blacklisted Countries Lookup** – fallback to DB with an index on `countryCode`.
 - **Fraud Rules Engine**: Evaluates transactions using configurable rules:  
-  - Blacklisted countries - A transaction originates from a blacklisted country (stored in the system database).  
+  - Blacklisted countries - A transaction originates from a blacklisted country.
   - High geographic distance from recent activity - Two transactions from different locations on Earth occur within the last 30 minutes and the distance between them exceeds 300 km.
   - Excessive transaction rate per minute  - A user has created more than 10 transactions within the last 1 minute.  
   - Multiple countries within a short timeframe - A user has created transactions in 3 or more different countries within the last 10 minutes.
-**JWT-Based Authentication**: Secure endpoints using JWT tokens containing user email claims.  
-**Idempotent Handling**: Ensures repeated transaction submissions produce consistent results without reprocessing.  
+- **JWT-Based Authentication**: Secure endpoints using JWT tokens containing user email claims.  
+- **Idempotent Handling**: Ensures repeated transaction submissions produce consistent results without reprocessing.  
 ## Architecture Highlights
 - **Layered Design**:
   - **Api** – Request/Response contracts, Error handling structure - error wrappers, exceptions, enums and message constants, API routes.
   - **Core** – Fraud rules and transaction validation, JWT issue and validation, service logic Unit tests.  
   - **Persistence** – Repository layer, Hazelcast cache management, and database access.  
   - **REST Layer** – Exposes endpoints for transaction submission and authentication, flyway migration scripts.  
-- **Performance-Oriented**: Combines Hazelcast caches with DB indices to handle high-volume transaction streams efficiently.
+- **Performance-Oriented**: Combines Hazelcast caches with DB indexes to handle high-volume transaction streams efficiently.
   - **DB Indexes** – 2 indexes to faster lookups: for transactions by userId and timestamps, and for blacklisted countries as a cache fallback - by country code
   - **Flyway Migrations** - Flyway migration scripts for DB:
     - Idempotent sql scripts for table creation
