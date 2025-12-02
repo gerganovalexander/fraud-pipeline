@@ -60,5 +60,6 @@ This will start two containers:
     - Idempotent sql scripts for table creation
     - Idempotent script for DB triggers upon record updates. Updates are prohibited.
     - DB script for populating initial data.
-- **Extensible Rule System**: New fraud detection rules can be added without modifying the core service logic.  
+- **Extensible Rule System**: New fraud detection rules can be added without modifying the core service logic.
+- **Code style and format**: Maven Spotless Plugin is used to enforce a consistent code style across the project. 
 
