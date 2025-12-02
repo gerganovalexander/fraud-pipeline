@@ -24,7 +24,13 @@ This will start two containers:
 
 - Import the provided in the main project directory **Postman collection** and **environment** into Postman.
 - **Fraud Pipeline.postman_collection.json** and **Fraud Pipeline Env.postman_environment.json**
-- Use the collection to test transaction submission, JWT authentication, and fraud rule scenarios.
+- Use the collection to test transaction submission, JWT authentication, and fraud rule scenarios. 
+- If you want to start with fresh data from the database initialization scripts, run:
+ ```bash
+ docker compose down -v
+ docker compose up
+```
+- This will remove the existing PostgreSQL volumes and recreate the database from scratch.
 
 ## Core Features
 - **Transaction Management & Persistence**: Stores transactions in PostgreSQL and provides fast retrieval for fraud checks.  
