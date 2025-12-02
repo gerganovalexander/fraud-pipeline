@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fraud-db
+    environment:
+      POSTGRES_DB: fraud_pipeline
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: fraud-app
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/fraud_pipeline
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      JWT_SECRET: f7e3b6c4a1d5f1e5b0c6d7a9b1f3b5c4
+      JWT_ISSUER: fraud-pipeline
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

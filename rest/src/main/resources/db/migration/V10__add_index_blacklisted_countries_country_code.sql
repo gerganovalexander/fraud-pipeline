@@ -1,0 +1,2 @@
+CREATE INDEX idx_blacklistedcountries_countrycode
+ON blacklisted_countries(country_code)
