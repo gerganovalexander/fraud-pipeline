@@ -4,8 +4,8 @@
 
 1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/gerganovalexander/fraud-pipeline.git
+cd fraud-pipeline
 ```
 2. **Build the project**
 ```bash
